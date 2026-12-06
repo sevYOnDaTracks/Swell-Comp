@@ -1,0 +1,449 @@
+
+    AU Validation Tool
+    Version: 1.10.0 
+    Copyright 2003-2019, Apple Inc. All Rights Reserved.
+    Specify -h (-help) for command options
+
+--------------------------------------------------
+VALIDATING AUDIO UNIT: 'aufx' - 'Scmp' - 'Swel'
+--------------------------------------------------
+Manufacturer String: Swell Audio
+AudioUnit Name: Swell Comp
+Component Version: 0.1.0 (0x100)
+
+* * PASS
+--------------------------------------------------
+TESTING OPEN TIMES:
+COLD:
+Time to open AudioUnit:         5.325 ms
+WARM:
+Time to open AudioUnit:         1.011  ms
+This AudioUnit is a version 2 implementation.
+FIRST TIME:
+Time for initialization:        0.090 ms
+
+* * PASS
+--------------------------------------------------
+VERIFYING DEFAULT SCOPE FORMATS:
+Input Scope Bus Configuration:
+ Default Bus Count:2
+    Bus Name: Input
+    Format Bus 0: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Bus Name: Sidechain
+    Format Bus 1: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Bus 0, Has Channel Layouts: 0x640001 0x650002 0x660002 0x670002 0x6A0002 
+    Default Layout (bus 0):
+	Tag=0x650002, Num Chan Descs=0
+    Bus 1, Has Channel Layouts: 0x640001 0x650002 0x660002 0x670002 0x6A0002 0x930000 
+    Default Layout (bus 1):
+	Tag=0x650002, Num Chan Descs=0
+
+Output Scope Bus Configuration:
+ Default Bus Count:1
+    Bus Name: Output
+    Default Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+    Has Channel Layouts: 0x640001 0x650002 0x660002 0x670002 0x6A0002 
+    Default Layout:
+	Tag=0x650002, Num Chan Descs=0
+
+* * PASS
+--------------------------------------------------
+VERIFYING REQUIRED PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING RECOMMENDED PROPERTIES:
+  VERIFYING PROPERTY: Latency
+    PASS
+  VERIFYING PROPERTY: Tail Time
+    PASS
+  VERIFYING PROPERTY: Bypass Effect
+    PASS
+
+* * PASS
+--------------------------------------------------
+VERIFYING OPTIONAL PROPERTIES:
+
+* * PASS
+--------------------------------------------------
+VERIFYING SPECIAL PROPERTIES:
+
+VERIFYING CUSTOM UI
+Cocoa Views Available: 1
+  JUCE_AUCocoaViewClass_1187393575457837
+    PASS
+
+DEFAULT PRESET: 0, Name: Init
+
+HAS FACTORY PRESETS
+    ID:   0    Name: Init
+    ID:   1    Name: Rap Upfront
+    ID:   2    Name: R&B Intimate
+    ID:   3    Name: Pop Dynamic Vocal
+    ID:   4    Name: Consonant Peaks
+    ID:   5    Name: Irregular Phrases
+    ID:   6    Name: Vocal Doubles
+    ID:   7    Name: Backing Vocals
+    ID:   8    Name: Harmony Stack
+    ID:   9    Name: Ad-Libs Punch
+    ID:  10    Name: Spoken Voice
+    ID:  11    Name: SM7B · Close Take
+    ID:  12    Name: SM7B · Energetic Peaks
+    ID:  13    Name: 808 Long Sub
+    ID:  14    Name: 808 Short Punch
+    ID:  15    Name: Uneven Bass Notes
+    ID:  16    Name: DI Bass Even
+    ID:  17    Name: Slap Bass Control
+    ID:  18    Name: Picked Bass Drive
+    ID:  19    Name: Synth Bass Glue
+    ID:  20    Name: Kick Duck Bass (SC)
+    ID:  21    Name: Acoustic Arpeggio
+    ID:  22    Name: Strumming Even
+    ID:  23    Name: Funk Clean Snap
+    ID:  24    Name: Picked Electric
+    ID:  25    Name: Sustained Lead
+    ID:  26    Name: Distorted Guitar Tight
+    ID:  27    Name: Guitar Bus Glue
+    ID:  28    Name: Pad Chord Steady
+    ID:  29    Name: Pad Movement Tamer
+    ID:  30    Name: Bell Keep the Ting
+    ID:  31    Name: Bell Tail Lift
+    ID:  32    Name: Pluck Snap
+    ID:  33    Name: Pluck Tail Sustain
+    ID:  34    Name: Synth Lead Upfront
+    ID:  35    Name: Arp Even Steps
+    ID:  36    Name: Brass Stab Tamer
+    ID:  37    Name: Brass Pad Swell
+    ID:  38    Name: Piano Natural
+    ID:  39    Name: Piano Pop Bright
+    ID:  40    Name: Rhodes Warm
+    ID:  41    Name: Rhodes Bark Control
+    ID:  42    Name: Kick Punch
+    ID:  43    Name: Snare Crack
+    ID:  44    Name: Clap Snap
+    ID:  45    Name: Hats Smooth
+    ID:  46    Name: Toms Body
+    ID:  47    Name: Overheads Glue
+    ID:  48    Name: Room Crush
+    ID:  49    Name: Drum Bus Punch
+    ID:  50    Name: Parallel Drums
+    ID:  51    Name: Vocal Bus Glue
+    ID:  52    Name: Melodic Bus
+    ID:  53    Name: Synth Bus
+    ID:  54    Name: Subtle Glue
+    ID:  55    Name: Mix Peak Control
+    ID:  56    Name: Group Parallel
+
+VERIFYING CLASS INFO
+    PASS
+
+TESTING HOST CALLBACKS
+    PASS
+
+* * PASS
+--------------------------------------------------
+PUBLISHED PARAMETER INFO:
+
+# # # 25 Global Scope Parameters:
+Parameter ID:108124
+Name: Mix
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3031605
+Name: Custom RMS Window
+Parameter Type: Generic
+Values: Minimum = 1.00 ms, Default = 10.0 ms, Maximum = 300 ms
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3296579
+Name: Knee
+Parameter Type: Generic
+Values: Minimum = 0.0 dB, Default = 6.0 dB, Maximum = 24.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:3321850
+Name: Stereo Link
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 100 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:95852938
+Name: Drive
+Parameter Type: Generic
+Values: Minimum = 0 %, Default = 0 %, Maximum = 100 %
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:96964689
+Name: External Sidechain
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:108285963
+Name: Ratio
+Parameter Type: Generic
+Values: Minimum = 1.0:1, Default = 4.0:1, Maximum = 20:1
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:109226990
+Name: SC High-Pass
+Parameter Type: Generic
+Values: Minimum = Off, Default = Off, Maximum = 1.00 kHz
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:109230834
+Name: SC Low-Pass
+Parameter Type: Generic
+Values: Minimum = 1.00 kHz, Default = Off, Maximum = Off
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:416049481
+Name: Custom Detector
+Parameter Type: Indexed
+Values: Minimum = Peak, Default = Peak, Maximum = RMS
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 2
+Value: 0,  String: Peak
+Value: 1,  String: RMS
+  -parameter PASS
+
+Parameter ID:602006635
+Name: Threshold
+Parameter Type: Generic
+Values: Minimum = -60.0 dB, Default = -18.0 dB, Maximum = 0.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:740224584
+Name: Attack
+Parameter Type: Generic
+Values: Minimum = 0.02 ms, Default = 10.0 ms, Maximum = 300 ms
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:752277068
+Name: Custom Curve
+Parameter Type: Indexed
+Values: Minimum = Hard, Default = Soft, Maximum = Rising
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 4
+Value: 0,  String: Hard
+Value: 1,  String: Soft
+Value: 2,  String: Progressive
+Value: 3,  String: Rising
+  -parameter PASS
+
+Parameter ID:773352680
+Name: Bypass
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1044975047
+Name: Detector Listen
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1065963785
+Name: Makeup
+Parameter Type: Generic
+Values: Minimum = -12.0 dB, Default = 0.0 dB, Maximum = +24.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1090594823
+Name: Release
+Parameter Type: Generic
+Values: Minimum = 5.00 ms, Default = 120 ms, Maximum = 3.00 s
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1131625090
+Name: Lookahead
+Parameter Type: Generic
+Values: Minimum = 0.0 ms, Default = 0.0 ms, Maximum = 10.0 ms
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1141971201
+Name: Output
+Parameter Type: Generic
+Values: Minimum = -24.0 dB, Default = 0.0 dB, Maximum = +24.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1347295780
+Name: Custom Release Law
+Parameter Type: Indexed
+Values: Minimum = Smooth, Default = Smooth, Maximum = Program
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 4
+Value: 0,  String: Smooth
+Value: 1,  String: Linear
+Value: 2,  String: Fast-first
+Value: 3,  String: Program
+  -parameter PASS
+
+Parameter ID:1501155434
+Name: Auto Release
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1501157455
+Name: Auto Threshold
+Parameter Type: Boolean
+Values: Minimum = Off, Default = Off, Maximum = On
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1564195625
+Name: Character
+Parameter Type: Indexed
+Values: Minimum = Clean, Default = Clean, Maximum = Custom
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 6
+Value: 0,  String: Clean
+Value: 1,  String: FET
+Value: 2,  String: Opto
+Value: 3,  String: VCA
+Value: 4,  String: Vari-Mu
+Value: 5,  String: Custom
+  -parameter PASS
+
+Parameter ID:1775893536
+Name: Target Reduction
+Parameter Type: Generic
+Values: Minimum = 0.5 dB, Default = 3.0 dB, Maximum = 12.0 dB
+Flags: Values Have Strings, High Resolution, Can Ramp, Readable, Writable 
+  -parameter PASS
+
+Parameter ID:1840026639
+Name: Custom Character
+Parameter Type: Indexed
+Values: Minimum = Clean, Default = Clean, Maximum = Vari-Mu
+Flags: Values Have Strings, High Resolution, Readable, Writable 
+Parameter has Value Strings
+Num Strings = 5
+Value: 0,  String: Clean
+Value: 1,  String: FET
+Value: 2,  String: Opto
+Value: 3,  String: VCA
+Value: 4,  String: Vari-Mu
+  -parameter PASS
+
+Testing that parameters retain value across reset and initialization
+  PASS
+
+* * PASS
+--------------------------------------------------
+FORMAT TESTS:
+
+Reported Channel Capabilities (explicit):
+      [1, 1]  [2, 2]  
+
+Input/Output Channel Handling:
+1-1   1-2   1-4   1-5   1-6   1-7   1-8   2-2   2-4   2-5   2-6   2-7   2-8   4-4   4-5   5-5   6-6   7-7   8-8
+X                                         X                                                                       
+
+# # AudioChannelLayouts (5), Input Scope:
+ChannelLayout is Writable: T
+The Unit publishes the following Channel Layouts:
+  0x640001, 0x650002, 0x660002, 0x670002, 0x6A0002, 
+
+Is Audio Channel Layout Available:
+Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F 
+X       X       X                                                                                                               
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x640001, Success - did not reset format with mis-matched layout
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+
+# # AudioChannelLayouts (5), Output Scope:
+ChannelLayout is Writable: T
+The Unit publishes the following Channel Layouts:
+  0x640001, 0x650002, 0x660002, 0x670002, 0x6A0002, 
+
+Is Audio Channel Layout Available:
+Mono    Stereo  Binau.  AU_4    Ambi.   AU_5    AU_5_0  AU_6    AU_6_0  AU_7_0  AU_7_0F AU_8    AU_5_1  AU_6_1  AU_7_1  AU_7_1F 
+X       X       X                                                                                                               
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x640001, Success - did not reset format with mis-matched layout
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x650002, Successsful
+
+Current Format:AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Current Format Tag = 0x650002, New Format Tag = 0x6A0002, Successsful
+
+* * PASS
+--------------------------------------------------
+RENDER TESTS:
+
+Input Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Output Format: AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+Render Test at 512 frames
+Slicing Render Test at 64 frames
+  PASS
+
+
+Render Test at 64 frames, sample rate: 22050 Hz
+Render Test at 137 frames, sample rate: 96000 Hz
+Render Test at 4096 frames, sample rate: 48000 Hz
+Render Test at 4096 frames, sample rate: 192000 Hz
+Render Test at 4096 frames, sample rate: 11025 Hz
+Render Test at 512 frames, sample rate: 44100 Hz
+  PASS
+
+1 Channel Test:
+Render Test at 512 frames
+  PASS
+
+Checking connection semantics:
+Connection format:
+AudioStreamBasicDescription:  2 ch,  44100 Hz, Float32, deinterleaved
+  PASS
+
+Bad Max Frames - Render should fail
+  PASS
+
+Checking parameter setting
+Using AudioUnitSetParameter
+Using AudioUnitScheduleParameter
+  PASS
+
+Checking ramped parameter scheduling
+  PASS
+
+Test MIDI
+  PASS
+
+* * PASS
+--------------------------------------------------
+AU VALIDATION SUCCEEDED.
+--------------------------------------------------

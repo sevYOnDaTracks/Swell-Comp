@@ -1,0 +1,40 @@
+== VST3: build/SwellComp_artefacts/Release/VST3/Swell Comp.vst3
+  [PASS] loads in the host
+  name "Swell Comp", 26 parameters, 57 programs, buses in 2 / out 1, channels in 4 / out 2
+  [PASS] plug-in name
+  [PASS] 57 programs (Init + 56 factory presets): 57
+  [PASS] sidechain input bus exposed
+  [PASS] main parameters reachable by the host: 11 / 11
+  parameters: Threshold, Ratio, Attack, Release, Mix, Output, Bypass, Character, Knee, Makeup, Drive, SC High-Pass, SC Low-Pass, Detector Listen, External Sidechain, Lookahead, Stereo Link, Auto Threshold, Target Reduction, Auto Release, Custom Detector, Custom RMS Window, Custom Curve, Custom Release Law, Custom Character, Program
+  [PASS] automating Ratio 1:1 -> 20:1 (thr -40 dB) lowers the output by 21.1 dB
+  [PASS] bypass passes the signal: -19.0 vs -18.9 dB
+  [PASS] latency 0 with lookahead 0: 0
+  [PASS] latency 240 samples with lookahead 5 ms at 48 kHz: 240
+  [PASS] state saved and restored in a new instance: max difference 0.000000
+  [PASS] restored instance reports the lookahead latency: 240
+  [PASS] program 12 is "SM7B · Energetic Peaks"
+  [PASS] 44.1 kHz, program 12: finite output (-18.8 dB RMS), latency 221 (expected 221)
+  [PASS] 48.0 kHz, program 12: finite output (-18.5 dB RMS), latency 240 (expected 240)
+  [PASS] 96.0 kHz, program 12: finite output (-18.5 dB RMS), latency 480 (expected 480)
+== AU: build/SwellComp_artefacts/Release/AU/Swell Comp.component
+  [PASS] loads in the host
+  name "Swell Comp", 25 parameters, 57 programs, buses in 2 / out 1, channels in 4 / out 2
+  [PASS] plug-in name
+  [PASS] 57 programs (Init + 56 factory presets): 57
+  [PASS] sidechain input bus exposed
+  [PASS] main parameters reachable by the host: 11 / 11
+  parameters: Mix, Custom RMS Window, Knee, Stereo Link, Drive, External Sidechain, Ratio, SC High-Pass, SC Low-Pass, Custom Detector, Threshold, Attack, Custom Curve, Bypass, Detector Listen, Makeup, Release, Lookahead, Output, Custom Release Law, Auto Release, Auto Threshold, Character, Target Reduction, Custom Character
+  [PASS] automating Ratio 1:1 -> 20:1 (thr -40 dB) lowers the output by 21.1 dB
+  [PASS] bypass passes the signal: -19.0 vs -18.9 dB
+  [PASS] latency 0 with lookahead 0: 0
+  [PASS] latency 240 samples with lookahead 5 ms at 48 kHz: 240
+  [PASS] state saved and restored in a new instance: max difference 0.000000
+  [PASS] restored instance reports the lookahead latency: 240
+  [PASS] program 12 is "SM7B · Energetic Peaks"
+  [PASS] 44.1 kHz, program 12: finite output (-18.8 dB RMS), latency 221 (expected 221)
+  [PASS] 48.0 kHz, program 12: finite output (-18.5 dB RMS), latency 240 (expected 240)
+  [PASS] 96.0 kHz, program 12: finite output (-18.5 dB RMS), latency 480 (expected 480)
+== VST3 and AU load the same factory programs
+  [PASS] 8 programs give identical parameter values in both formats: max difference 0.000000
+
+RESULT: 31 passed, 0 failed
