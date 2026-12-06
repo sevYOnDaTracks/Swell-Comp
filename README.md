@@ -55,7 +55,7 @@ Auto Threshold: moves the threshold at ≤ 2.5 dB/s towards the Target GR, measu
 | Tool | Result |
 |---|---|
 | `SwellCompTests` (offline, 15 sections) | 75 / 75 passed — `docs/test-report-offline.txt` |
-| `SwellCompHostTest` (built VST3 + AU in a JUCE host) | 31 / 31 passed — `docs/test-report-host.txt` |
+| `SwellCompHostTest` (built VST3 + AU in a JUCE host) | 31 / 31 passed before the licence (`docs/test-report-host.txt`); with the licence and no key on the machine, 29 / 29 (the two audio checks become "output is silent") |
 | pluginval, strictness 10, VST3 | SUCCESS — `docs/pluginval-vst3.txt` |
 | pluginval, strictness 10, AU | SUCCESS (2 warnings: "Current program is -1" from the AU host side, "Disabling non-main buses failed" because the sidechain bus stays) — `docs/pluginval-au.txt` |
 | `auval -v aufx Scmp Swel` | AU VALIDATION SUCCEEDED — `docs/auval.txt` |
@@ -159,3 +159,10 @@ Source/PluginProcessor.*       parameters, state, A/B, presets, Analyze session
 Source/PluginEditor.*          main screen
 tests/                         OfflineTests, HostTest, UISnapshot, Signals
 ```
+
+## Licence and shop
+
+Swell Comp uses the shared Swell licence module (`Source/Licence`, slug `swell-comp` in `Source/LicenceConfig.h`):
+without an activated key, trial or pass, it outputs silence and shows the activation screen. The offline tests
+and the UI snapshot tool unlock it in-process. Sold on swell-audio.fr/boutique/swell-comp (6.99 €, Vocal Pass).
+Windows (VST3) and universal Mac builds come from GitHub Actions (`.github/workflows/build.yml`).
