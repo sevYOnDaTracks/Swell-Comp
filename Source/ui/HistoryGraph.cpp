@@ -1,4 +1,5 @@
 #include "HistoryGraph.h"
+#include "../SwellLang.h"
 
 using namespace swellui;
 
@@ -16,9 +17,13 @@ juce::String minus (float v, int dec = 1)
 HistoryGraph::HistoryGraph (SwellCompProcessor& p) : proc (p)
 {
     ring.assign (979, { -150.0f, -150.0f, -150.0f, 0.0f });
-    setTooltip ("Input (slate, lit above the threshold), output (white) and gain reduction (cyan, scale on the right). "
-                "Drag the threshold line up or down.");
-    setTitle ("Compression history");
+    setTooltip (swell::tr ("Input (slate, lit above the threshold), output (white) and gain reduction (cyan, scale on the right). "
+                           "Drag the threshold line up or down.",
+                           "Entrée (ardoise, éclairée au-dessus du seuil), sortie (blanc) et réduction de gain (cyan, échelle à droite). "
+                           "Fais glisser la ligne de seuil vers le haut ou le bas.",
+                           "Entrada (pizarra, iluminada por encima del umbral), salida (blanco) y reducción de ganancia (cian, escala a la derecha). "
+                           "Arrastra la línea del umbral hacia arriba o hacia abajo."));
+    setTitle (swell::tr ("Compression history", "Historique de compression", "Historial de compresión"));
 }
 
 void HistoryGraph::pull()

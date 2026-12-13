@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.22)
 
-project(SwellComp VERSION 0.1.0 LANGUAGES C CXX)
+# Runtime MSVC statique : le plugin ne dépend pas de VCRUNTIME140.dll / MSVCP140.dll chez le client.
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+
+project(SwellComp VERSION 0.2.0 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -80,6 +83,10 @@ target_compile_definitions(SwellComp PUBLIC
 target_link_libraries(SwellComp
     PRIVATE SwellCompAssets monocypher juce::juce_cryptography juce::juce_audio_utils juce::juce_dsp
     PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_lto_flags juce::juce_recommended_warning_flags)
+# Textes de l'interface en UTF-8 (anglais, français, espagnol : Source/SwellLang.h)
+if(MSVC)
+    target_compile_options(SwellComp PRIVATE /utf-8)
+endif()
 
 if(SWELL_BUILD_TESTS)
     set(SWELL_TEST_DEFS JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_MODAL_LOOPS_PERMITTED=1
@@ -100,6 +107,11 @@ if(SWELL_BUILD_TESTS)
     target_compile_definitions(SwellCompUISnapshot PRIVATE ${SWELL_TEST_DEFS})
     target_link_libraries(SwellCompUISnapshot PRIVATE SwellCompAssets monocypher juce::juce_cryptography juce::juce_audio_utils juce::juce_audio_formats juce::juce_dsp
         PUBLIC juce::juce_recommended_config_flags)
+
+    if(MSVC)
+        target_compile_options(SwellCompTests PRIVATE /utf-8)
+        target_compile_options(SwellCompUISnapshot PRIVATE /utf-8)
+    endif()
 
     if(APPLE)
         # Built VST3 + AU binaries in a host

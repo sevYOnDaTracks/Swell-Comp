@@ -85,6 +85,14 @@ public:
         const auto r = b.getLocalBounds().toFloat();
         const bool on = b.getToggleState();
         if (name == "Pill") { text1 (g, b.getButtonText(), r, labelFont (11.5f).withExtraKerningFactor (-.08f), on ? accent : (over ? text : textDim)); return; }
+        if (name == "Round")
+        {
+            // like the shared look, but a translated word longer than LISTEN shrinks a little instead of being cut
+            float size = 10.5f;
+            while (size > 8.0f && juce::GlyphArrangement::getStringWidth (labelFont (size), b.getButtonText()) > r.getWidth() - 2.0f) size -= 0.5f;
+            text1 (g, b.getButtonText(), r, labelFont (size), on ? accent : (over ? text : text.withAlpha (.8f)));
+            return;
+        }
         if (name == "Seg" || name == "Slot")
         {
             const auto col = ! b.isEnabled() ? (on ? accent.withAlpha (.55f) : textFaint) : (on ? accent : (over ? text : text.withAlpha (.8f)));
