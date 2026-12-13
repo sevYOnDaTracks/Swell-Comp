@@ -46,7 +46,7 @@ Range logRange (float lo, float hi, float snap)
                   [snap] (float a, float b, float v) { return juce::jlimit (a, b, std::round (v / snap) * snap); });
 }
 
-std::unique_ptr<juce::AudioParameterFloat> makeFloat (const char* id, const char* name, Range r, float def,
+std::unique_ptr<juce::AudioParameterFloat> makeFloat (const char* id, const juce::String& name, Range r, float def,
                                                       std::function<juce::String (float, int)> toText, const char* label = "")
 {
     return std::make_unique<juce::AudioParameterFloat> (
@@ -56,12 +56,12 @@ std::unique_ptr<juce::AudioParameterFloat> makeFloat (const char* id, const char
             .withValueFromStringFunction ([] (const juce::String& t) { return parseNumber (t); }));
 }
 
-std::unique_ptr<juce::AudioParameterChoice> makeChoice (const char* id, const char* name, const juce::StringArray& items, int def)
+std::unique_ptr<juce::AudioParameterChoice> makeChoice (const char* id, const juce::String& name, const juce::StringArray& items, int def)
 {
     return std::make_unique<juce::AudioParameterChoice> (juce::ParameterID { id, 1 }, name, items, def);
 }
 
-std::unique_ptr<juce::AudioParameterBool> makeBool (const char* id, const char* name, bool def)
+std::unique_ptr<juce::AudioParameterBool> makeBool (const char* id, const juce::String& name, bool def)
 {
     return std::make_unique<juce::AudioParameterBool> (juce::ParameterID { id, 1 }, name, def);
 }
@@ -79,33 +79,33 @@ juce::AudioProcessorValueTreeState::ParameterLayout SwellCompProcessor::createLa
     Range ratio (1.0f, 20.0f, 0.01f);
     ratio.setSkewForCentre (4.0f);
 
-    l.add (makeFloat (ids::threshold, "Threshold", Range (-60.0f, 0.0f, 0.01f), -18.0f, dbText, "dB"));
+    l.add (makeFloat (ids::threshold, swell::tr ("Threshold", "Seuil", "Umbral"), Range (-60.0f, 0.0f, 0.01f), -18.0f, dbText, "dB"));
     l.add (makeFloat (ids::ratio, "Ratio", ratio, 4.0f, [] (float v, int) { return juce::String (v, v < 10.0f ? 1 : 0) + ":1"; }));
-    l.add (makeFloat (ids::attack, "Attack", logRange (0.02f, 300.0f, 0.01f), 10.0f, msText, "ms"));
+    l.add (makeFloat (ids::attack, swell::tr ("Attack", "Attaque", "Ataque"), logRange (0.02f, 300.0f, 0.01f), 10.0f, msText, "ms"));
     l.add (makeFloat (ids::release, "Release", logRange (5.0f, 3000.0f, 0.1f), 120.0f, msText, "ms"));
     l.add (makeFloat (ids::mix, "Mix", Range (0.0f, 100.0f, 0.1f), 100.0f, [] (float v, int) { return juce::String (juce::roundToInt (v)) + " %"; }, "%"));
-    l.add (makeFloat (ids::output, "Output", Range (-24.0f, 24.0f, 0.1f), 0.0f, dbText, "dB"));
+    l.add (makeFloat (ids::output, swell::tr ("Output", "Sortie", "Salida"), Range (-24.0f, 24.0f, 0.1f), 0.0f, dbText, "dB"));
     l.add (makeBool (ids::bypass, "Bypass", false));
-    l.add (makeChoice (ids::character, "Character", characterNames(), 0));
-    l.add (makeFloat (ids::knee, "Knee", Range (0.0f, 24.0f, 0.1f), 6.0f, [] (float v, int) { return juce::String (v, 1) + " dB"; }, "dB"));
-    l.add (makeFloat (ids::makeup, "Makeup", Range (-12.0f, 24.0f, 0.1f), 0.0f, dbText, "dB"));
+    l.add (makeChoice (ids::character, swell::tr ("Character", "Caractère", "Carácter"), characterNames(), 0));
+    l.add (makeFloat (ids::knee, swell::tr ("Knee", "Coude", "Codo"), Range (0.0f, 24.0f, 0.1f), 6.0f, [] (float v, int) { return juce::String (v, 1) + " dB"; }, "dB"));
+    l.add (makeFloat (ids::makeup, swell::tr ("Makeup", "Compensation", "Compensación"), Range (-12.0f, 24.0f, 0.1f), 0.0f, dbText, "dB"));
     l.add (makeFloat (ids::drive, "Drive", Range (0.0f, 100.0f, 0.1f), 0.0f, [] (float v, int) { return juce::String (juce::roundToInt (v)) + " %"; }, "%"));
-    l.add (makeFloat (ids::scHpf, "SC High-Pass", logRange (20.0f, 1000.0f, 1.0f), 20.0f,
+    l.add (makeFloat (ids::scHpf, swell::tr ("SC High-Pass", "SC passe-haut", "SC pasa altos"), logRange (20.0f, 1000.0f, 1.0f), 20.0f,
                       [] (float v, int) { return v <= 20.5f ? juce::String ("Off") : hzText (v, 0); }, "Hz"));
-    l.add (makeFloat (ids::scLpf, "SC Low-Pass", logRange (1000.0f, 20000.0f, 10.0f), 20000.0f,
+    l.add (makeFloat (ids::scLpf, swell::tr ("SC Low-Pass", "SC passe-bas", "SC pasa bajos"), logRange (1000.0f, 20000.0f, 10.0f), 20000.0f,
                       [] (float v, int) { return v >= 19900.0f ? juce::String ("Off") : hzText (v, 0); }, "Hz"));
-    l.add (makeBool (ids::listen, "Detector Listen", false));
-    l.add (makeBool (ids::extSc, "External Sidechain", false));
-    l.add (makeFloat (ids::lookahead, "Lookahead", Range (0.0f, kMaxLookaheadMs, 0.1f), 0.0f, [] (float v, int) { return juce::String (v, 1) + " ms"; }, "ms"));
-    l.add (makeFloat (ids::link, "Stereo Link", Range (0.0f, 100.0f, 1.0f), 100.0f, [] (float v, int) { return juce::String (juce::roundToInt (v)) + " %"; }, "%"));
-    l.add (makeBool (ids::autoThr, "Auto Threshold", false));
-    l.add (makeFloat (ids::autoTarget, "Target Reduction", Range (0.5f, 12.0f, 0.1f), 3.0f, [] (float v, int) { return juce::String (v, 1) + " dB"; }, "dB"));
-    l.add (makeBool (ids::autoRel, "Auto Release", false));
-    l.add (makeChoice (ids::cDetector, "Custom Detector", detectorNames(), 0));
-    l.add (makeFloat (ids::cRms, "Custom RMS Window", logRange (1.0f, 300.0f, 0.1f), 10.0f, msText, "ms"));
-    l.add (makeChoice (ids::cCurve, "Custom Curve", curveNames(), 1));
-    l.add (makeChoice (ids::cRelease, "Custom Release Law", releaseLawNames(), 0));
-    l.add (makeChoice (ids::cColour, "Custom Character", colourNames(), 0));
+    l.add (makeBool (ids::listen, swell::tr ("Detector Listen", "Écoute détecteur", "Escucha detector"), false));
+    l.add (makeBool (ids::extSc, swell::tr ("External Sidechain", "Sidechain externe", "Sidechain externo"), false));
+    l.add (makeFloat (ids::lookahead, swell::tr ("Lookahead", "Anticipation", "Anticipación"), Range (0.0f, kMaxLookaheadMs, 0.1f), 0.0f, [] (float v, int) { return juce::String (v, 1) + " ms"; }, "ms"));
+    l.add (makeFloat (ids::link, swell::tr ("Stereo Link", "Lien stéréo", "Enlace estéreo"), Range (0.0f, 100.0f, 1.0f), 100.0f, [] (float v, int) { return juce::String (juce::roundToInt (v)) + " %"; }, "%"));
+    l.add (makeBool (ids::autoThr, swell::tr ("Auto Threshold", "Seuil auto", "Umbral auto"), false));
+    l.add (makeFloat (ids::autoTarget, swell::tr ("Target Reduction", "Réduction cible", "Reducción objetivo"), Range (0.5f, 12.0f, 0.1f), 3.0f, [] (float v, int) { return juce::String (v, 1) + " dB"; }, "dB"));
+    l.add (makeBool (ids::autoRel, swell::tr ("Auto Release", "Release auto", "Release auto"), false));
+    l.add (makeChoice (ids::cDetector, swell::tr ("Custom Detector", "Custom : détecteur", "Custom: detector"), detectorLabels(), 0));
+    l.add (makeFloat (ids::cRms, swell::tr ("Custom RMS Window", "Custom : fenêtre RMS", "Custom: ventana RMS"), logRange (1.0f, 300.0f, 0.1f), 10.0f, msText, "ms"));
+    l.add (makeChoice (ids::cCurve, swell::tr ("Custom Curve", "Custom : courbe", "Custom: curva"), curveLabels(), 1));
+    l.add (makeChoice (ids::cRelease, swell::tr ("Custom Release Law", "Custom : loi de release", "Custom: ley de release"), releaseLawLabels(), 0));
+    l.add (makeChoice (ids::cColour, swell::tr ("Custom Character", "Custom : caractère", "Custom: carácter"), colourNames(), 0));
     return l;
 }
 

@@ -10,6 +10,7 @@
 #include <cmath>
 #include <vector>
 #include <juce_core/juce_core.h>
+#include "../SwellLang.h"
 
 namespace swell::comp
 {
@@ -27,6 +28,27 @@ inline const juce::StringArray& detectorNames()   { static const juce::StringArr
 inline const juce::StringArray& curveNames()      { static const juce::StringArray s { "Hard", "Soft", "Progressive", "Rising" }; return s; }
 inline const juce::StringArray& releaseLawNames() { static const juce::StringArray s { "Smooth", "Linear", "Fast-first", "Program" }; return s; }
 inline const juce::StringArray& colourNames()     { static const juce::StringArray s { "Clean", "FET", "Opto", "VCA", "Vari-Mu" }; return s; }
+
+// Displayed labels (English, French or Spanish). The *Names() above are the stable English keys used by the
+// code and the tests; the choice parameters and the segmented buttons show these labels. Same order, same count.
+// Character and colour names are model names: they stay as they are in every language.
+inline const juce::StringArray& detectorLabels()
+{
+    static const juce::StringArray s = swell::tr ({ { "Peak", "Crête", "Pico" }, { "RMS", "RMS", "RMS" } });
+    return s;
+}
+inline const juce::StringArray& curveLabels()
+{
+    static const juce::StringArray s = swell::tr ({ { "Hard", "Dure", "Dura" }, { "Soft", "Douce", "Suave" },
+                                                    { "Progressive", "Progressive", "Progresiva" }, { "Rising", "Montante", "Creciente" } });
+    return s;
+}
+inline const juce::StringArray& releaseLawLabels()
+{
+    static const juce::StringArray s = swell::tr ({ { "Smooth", "Douce", "Suave" }, { "Linear", "Linéaire", "Lineal" },
+                                                    { "Fast-first", "Rapide-lente", "Rápida-lenta" }, { "Program", "Programme", "Programa" } });
+    return s;
+}
 
 // The behaviour of one character. Custom builds its spec from the Custom parameters.
 struct ModelSpec

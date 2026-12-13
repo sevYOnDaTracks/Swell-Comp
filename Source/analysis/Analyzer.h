@@ -12,6 +12,13 @@ namespace swell::comp
 {
 enum class Intent { Level = 0, Punch, Glue, PeakControl };
 inline const juce::StringArray& intentNames() { static const juce::StringArray s { "Level", "Punch", "Glue", "Peak Control" }; return s; }
+// Displayed intent names (English, French or Spanish), same order as intentNames().
+inline const juce::StringArray& intentLabels()
+{
+    static const juce::StringArray s = swell::tr ({ { "Level", "Niveau", "Nivel" }, { "Punch", "Punch", "Pegada" },
+                                                    { "Glue", "Cohésion", "Cohesión" }, { "Peak Control", "Crêtes", "Picos" } });
+    return s;
+}
 
 struct PassageStats
 {

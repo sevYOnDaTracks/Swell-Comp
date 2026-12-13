@@ -231,15 +231,26 @@ juce::String sentenceFor (Intent intent, const Candidate& c, const PassageStats&
     switch (intent)
     {
         case Intent::Level:
-            return "Evens out the phrases: level spread drops from " + fmt1 (s.phraseSpreadDb) + " to " + fmt1 (c.spreadOut)
-                   + " dB with about " + fmt1 (c.grTypical) + " dB of steady reduction.";
+            return swell::tr ("Evens out the phrases: level spread drops from {a} to {b} dB with about {c} dB of steady reduction.",
+                              "Égalise les phrases : l'écart de niveau passe de {a} à {b} dB, avec environ {c} dB de réduction stable.",
+                              "Iguala las frases: la diferencia de nivel baja de {a} a {b} dB, con unos {c} dB de reducción estable.")
+                .replace ("{a}", fmt1 (s.phraseSpreadDb)).replace ("{b}", fmt1 (c.spreadOut)).replace ("{c}", fmt1 (c.grTypical));
         case Intent::Punch:
-            return "Lets the front of each hit through, then holds the body by about " + fmt1 (c.grTypical) + " dB.";
+            return swell::tr ("Lets the front of each hit through, then holds the body by about {c} dB.",
+                              "Laisse passer l'attaque de chaque coup, puis tient le corps d'environ {c} dB.",
+                              "Deja pasar el inicio de cada golpe y luego sujeta el cuerpo unos {c} dB.")
+                .replace ("{c}", fmt1 (c.grTypical));
         case Intent::Glue:
-            return "A light, steady " + fmt1 (c.grTypical) + " dB hold that ties the passage together without pumping.";
+            return swell::tr ("A light, steady {c} dB hold that ties the passage together without pumping.",
+                              "Un maintien léger et stable de {c} dB qui soude le passage sans pompage.",
+                              "Un control ligero y estable de {c} dB que une el pasaje sin bombeo.")
+                .replace ("{c}", fmt1 (c.grTypical));
         case Intent::PeakControl:
         default:
-            return "Leaves most of the passage untouched and catches isolated peaks by up to " + fmt1 (c.grMax) + " dB.";
+            return swell::tr ("Leaves most of the passage untouched and catches isolated peaks by up to {m} dB.",
+                              "Laisse l'essentiel du passage intact et rattrape les crêtes isolées jusqu'à {m} dB.",
+                              "Deja casi todo el pasaje intacto y atrapa los picos aislados hasta {m} dB.")
+                .replace ("{m}", fmt1 (c.grMax));
     }
 }
 
@@ -298,7 +309,7 @@ AnalysisResult analysePassage (const std::vector<const float*>& main, const std:
     r.stats = measurePassage (main, n, sr);
     if (r.stats.activeSeconds < 4.0 || r.stats.rmsDb < -48.0f || r.stats.peakDb < -30.0f)
     {
-        r.message = "Play a louder or longer passage";
+        r.message = swell::tr ("Play a louder or longer passage", "Joue un passage plus fort ou plus long", "Toca un pasaje más fuerte o más largo");
         return r;
     }
     const auto frames = makeFrames (main, n, sr);
@@ -358,7 +369,7 @@ AnalysisResult analysePassage (const std::vector<const float*>& main, const std:
     std::vector<Candidate> stage1;
     for (float t : thr) for (float q : ratio) { Candidate c; c.threshold = t; c.ratio = q; c.attack = midAtt; c.release = midRel; stage1.push_back (c); }
     runAll (stage1);
-    if (cancel != nullptr && cancel->load()) { r.message = "Cancelled"; return r; }
+    if (cancel != nullptr && cancel->load()) { r.message = swell::tr ("Cancelled", "Annulé", "Cancelado"); return r; }
 
     // 2. attack x release for the four best
     std::vector<Candidate> stage2;
@@ -366,7 +377,7 @@ AnalysisResult analysePassage (const std::vector<const float*>& main, const std:
         for (float a : att) for (float l : rel)
         { Candidate c = stage1[k]; c.attack = a; c.release = l; c.score = -1.0e9f; stage2.push_back (c); }
     runAll (stage2);
-    if (cancel != nullptr && cancel->load()) { r.message = "Cancelled"; return r; }
+    if (cancel != nullptr && cancel->load()) { r.message = swell::tr ("Cancelled", "Annulé", "Cancelado"); return r; }
 
     // 3. fine threshold around the winner
     std::vector<Candidate> stage3 { stage2.front() };
@@ -449,7 +460,7 @@ Analyzer::State Analyzer::update (Capture& cap, const Params& base)
             cap.cancel();
             result = {};
             result.intent = intent;
-            result.message = "Play a louder or longer passage";
+            result.message = swell::tr ("Play a louder or longer passage", "Joue un passage plus fort ou plus long", "Toca un pasaje más fuerte o más largo");
             state = Done;
         }
     }
